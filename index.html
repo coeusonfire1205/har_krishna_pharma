@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Har Krishna Pharma | Delivering Trust, Distributing Health</title>
+<meta name="description" content="Har Krishna Pharma — India's trusted pharmaceutical distribution partner. Certified, compliant, and committed to delivering health at scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f9fc;
+    --blue-50: #eef4fb;
+    --blue-100: #d0e4f7;
+    --blue-400: #4a90d9;
+    --blue-600: #1a5fa8;
+    --blue-800: #0d3a6e;
+    --blue-900: #071f3d;
+    --teal-50: #e8f6f2;
+    --teal-400: #29a97d;
+    --teal-600: #1a7a5a;
+    --gray-100: #f0f2f5;
+    --gray-200: #e2e6ec;
+    --gray-400: #8e9aaa;
+    --gray-600: #4a5568;
+    --gray-900: #1a202c;
+    --gold: #c9a84c;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 4px rgba(10,40,80,0.07), 0 4px 16px rgba(10,40,80,0.05);
+    --shadow-md: 0 4px 24px rgba(10,40,80,0.10), 0 1px 4px rgba(10,40,80,0.06);
+    --shadow-lg: 0 12px 48px rgba(10,40,80,0.13), 0 2px 8px rgba(10,40,80,0.07);
+    --nav-h: 72px;
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--gray-900);
+    background: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── LOADER ─────────────────────────────────── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--blue-900);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+
+  .loader-logo {
+    display: flex; align-items: center; gap: 14px;
+    animation: loaderPulse 1.5s ease-in-out infinite;
+  }
+  .loader-emblem {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--teal-400), var(--blue-400));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .loader-emblem svg { width: 32px; height: 32px; fill: white; }
+  .loader-name {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 600;
+    color: white; letter-spacing: 0.02em;
+  }
+  .loader-tagline {
+    margin-top: 20px; font-size: 0.8rem; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4); text-transform: uppercase;
+    animation: fadeIn 1s ease 0.5s both;
+  }
+  .loader-bar {
+    margin-top: 40px; width: 180px; height: 2px;
+    background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden;
+  }
+  .loader-progress {
+    height: 100%; width: 0%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--teal-400), var(--blue-400));
+    animation: loadBar 1.8s ease forwards;
+  }
+
+  @keyframes loaderPulse { 0%,100%{opacity:1} 50%{opacity:0.75} }
+  @keyframes loadBar { 0%{width:0%} 100%{width:100%} }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+  /* ─── NAV ─────────────────────────────────────── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: var(--transition);
+  }
+  #nav.scrolled {
+    border-bottom-color: var(--gray-200);
+    box-shadow: 0 2px 20px rgba(10,40,80,0.07);
+  }
+
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-emblem {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--teal-600), var(--blue-600));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-emblem svg { width: 22px; height: 22px; fill: white; }
+  .nav-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--blue-900); letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  .nav-name span { display: block; font-size: 0.55rem; font-family: var(--font-body); font-weight: 400; color: var(--gray-400); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 1px; }
+
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--gray-600);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px;
+    background: var(--teal-400); transition: width 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--blue-800); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+    color: white; font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: var(--transition); letter-spacing: 0.02em;
+    box-shadow: 0 4px 16px rgba(26,95,168,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,95,168,0.4);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 22px; border-radius: 8px;
+    background: transparent;
+    color: var(--blue-700); font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; border: 1.5px solid var(--blue-200);
+    cursor: pointer; transition: var(--transition); letter-spacing: 0.02em;
+  }
+  .btn-outline:hover {
+    background: var(--blue-50); border-color: var(--blue-400);
+    transform: translateY(-2px);
+  }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--gray-900); transition: var(--transition); display: block; }
+
+  /* ─── HERO ────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(160deg, var(--blue-900) 0%, #0d3a6e 45%, #12547a 100%);
+    position: relative; overflow: hidden;
+    padding: var(--nav-h) 5% 0;
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .hero-circle {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-circle:nth-child(1) { width: 600px; height: 600px; right: -150px; top: -150px; }
+  .hero-circle:nth-child(2) { width: 400px; height: 400px; right: 0px; top: 50px; border-color: rgba(255,255,255,0.04); }
+  .hero-circle:nth-child(3) { width: 900px; height: 900px; right: -350px; top: -300px; border-color: rgba(255,255,255,0.03); }
+  .hero-dot-grid {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 70% 70% at 70% 50%, black 0%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; right: 10%; top: 20%;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(41,169,125,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+    animation: heroReveal 1s ease 0.3s both;
+  }
+  @keyframes heroReveal { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85); font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 50px;
+    margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-400); animation: blink 2s ease infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 600; color: white;
+    line-height: 1.08; letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .hero-title .accent { color: var(--teal-400); font-style: italic; }
+
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    line-height: 1.7; max-width: 520px; margin-bottom: 40px;
+  }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+  .hero-ctas .btn-primary { padding: 14px 28px; font-size: 0.92rem; }
+  .hero-ctas .btn-outline { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.2); padding: 14px 28px; font-size: 0.92rem; }
+  .hero-ctas .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.4); }
+
+  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+  .hero-stat-val {
+    font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: white;
+    line-height: 1; display: flex; align-items: baseline; gap: 2px;
+  }
+  .hero-stat-val .sup { font-size: 1.2rem; color: var(--teal-400); }
+  .hero-stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: 42%; max-width: 560px;
+    animation: heroVisual 1.2s ease 0.6s both;
+    pointer-events: none;
+  }
+  @keyframes heroVisual { from{opacity:0;transform:translateY(-45%) scale(0.95)} to{opacity:1;transform:translateY(-50%) scale(1)} }
+
+  .hero-visual-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-lg);
+    padding: 28px; overflow: hidden;
+  }
+  .hvc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .hvc-title { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; }
+  .hvc-badge { background: rgba(41,169,125,0.2); color: #5de0b0; font-size: 0.7rem; padding: 3px 10px; border-radius: 50px; }
+
+  .hvc-metric { margin-bottom: 20px; }
+  .hvc-metric-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+  .hvc-metric-bar { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .hvc-metric-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--teal-400), var(--blue-400)); }
+  .hvc-metric-row { display: flex; justify-content: space-between; margin-top: 5px; }
+  .hvc-metric-val { font-size: 0.78rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+  .hvc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .hvc-mini { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 14px; text-align: center; }
+  .hvc-mini-val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: white; }
+  .hvc-mini-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); margin-top: 3px; }
+
+  /* ─── SECTION COMMONS ────────────────────────── */
+  section { padding: 96px 5%; }
+  .section-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--teal-600); margin-bottom: 14px;
+    position: relative; padding-left: 20px;
+  }
+  .section-tag::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 12px; height: 1.5px; background: var(--teal-400);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600; color: var(--blue-900);
+    line-height: 1.15; letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--blue-600); }
+  .section-desc { font-size: 1rem; color: var(--gray-600); line-height: 1.75; max-width: 580px; }
+  .section-header { margin-bottom: 60px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-desc { margin: 0 auto; }
+  .section-header.centered .section-tag { display: block; text-align: center; padding-left: 0; }
+  .section-header.centered .section-tag::before { display: none; }
+
+  /* ─── ABOUT ───────────────────────────────────── */
+  #about { background: var(--off-white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-visual { position: relative; }
+  .about-img-main {
+    width: 100%; border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--blue-100), var(--teal-50));
+    height: 480px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-main::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a5fa8' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .about-icon-center { z-index: 1; }
+  .about-icon-center svg { width: 120px; height: 120px; opacity: 0.3; }
+
+  .about-float-card {
+    position: absolute; bottom: -24px; right: -24px;
+    background: white; border-radius: var(--radius);
+    padding: 20px 24px; box-shadow: var(--shadow-md);
+    min-width: 200px;
+  }
+  .afc-label { font-size: 0.72rem; color: var(--gray-400); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .afc-val { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--blue-800); }
+  .afc-sub { font-size: 0.8rem; color: var(--teal-600); font-weight: 500; margin-top: 3px; }
+
+  .about-values { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .av-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: white; padding: 18px; border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    transition: var(--transition);
+  }
+  .av-item:hover { box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+  .av-icon {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .av-icon.blue { background: var(--blue-50); }
+  .av-icon.teal { background: var(--teal-50); }
+  .av-title { font-size: 0.88rem; font-weight: 600; color: var(--gray-900); margin-bottom: 3px; }
+  .av-desc { font-size: 0.78rem; color: var(--gray-400); line-height: 1.5; }
+
+  /* ─── PRODUCTS ────────────────────────────────── */
+  #products { background: white; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;
+  }
+  .product-card {
+    border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+    overflow: hidden; transition: var(--transition); cursor: pointer;
+    background: white;
+  }
+  .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--blue-100); }
+  .product-card:hover .pc-visual { background-size: 110% 110%; }
+
+  .pc-visual {
+    height: 160px; transition: background-size 0.5s ease;
+    background-size: 100% 100%;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .pc-visual.bg1 { background: linear-gradient(135deg, #e8f1fc, #d0e4f7); }
+  .pc-visual.bg2 { background: linear-gradient(135deg, #e8f6f2, #c5eadc); }
+  .pc-visual.bg3 { background: linear-gradient(135deg, #fdf4e8, #fde8c0); }
+  .pc-visual.bg4 { background: linear-gradient(135deg, #f0ebfd, #ddd0f7); }
+  .pc-visual.bg5 { background: linear-gradient(135deg, #fde8e8, #f7c5c5); }
+  .pc-visual.bg6 { background: linear-gradient(135deg, #e8f6f2, #d0f0e4); }
+
+  .pc-icon { font-size: 3rem; }
+  .pc-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--blue-600); padding: 4px 10px; border-radius: 50px;
+    text-transform: uppercase;
+  }
+  .pc-body { padding: 20px; }
+  .pc-title { font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .pc-desc { font-size: 0.82rem; color: var(--gray-400); line-height: 1.55; margin-bottom: 16px; }
+  .pc-footer { display: flex; align-items: center; justify-content: space-between; }
+  .pc-brands { display: flex; gap: 4px; }
+  .pc-brand-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid white; background: var(--blue-100); display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; color: var(--blue-700); margin-left: -6px; }
+  .pc-brand-dot:first-child { margin-left: 0; }
+  .pc-arrow { width: 28px; height: 28px; background: var(--blue-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--blue-600); transition: var(--transition); }
+  .product-card:hover .pc-arrow { background: var(--blue-600); color: white; }
+
+  /* ─── NETWORK ─────────────────────────────────── */
+  #network { background: var(--blue-900); }
+  #network .section-tag { color: var(--teal-400); }
+  #network .section-title { color: white; }
+  #network .section-desc { color: rgba(255,255,255,0.55); }
+
+  .network-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+  .network-map {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg); padding: 32px; position: relative; overflow: hidden;
+  }
+  .india-map-placeholder {
+    width: 100%; height: 380px;
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .india-svg { width: 200px; height: 260px; opacity: 0.25; }
+  .map-pulse {
+    position: absolute; border-radius: 50%;
+    background: var(--teal-400);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .map-pulse::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--teal-400); animation: pulseRing 2.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.1);opacity:0.7} }
+  @keyframes pulseRing { 0%{opacity:0.6;transform:scale(1)} 100%{opacity:0;transform:scale(2.2)} }
+
+  .p1 { width: 10px; height: 10px; top: 18%; left: 45%; }
+  .p2 { width: 8px; height: 8px; top: 38%; left: 35%; animation-delay: 0.5s; }
+  .p3 { width: 12px; height: 12px; top: 45%; left: 60%; animation-delay: 1s; }
+  .p4 { width: 8px; height: 8px; top: 60%; left: 42%; animation-delay: 1.5s; }
+  .p5 { width: 10px; height: 10px; top: 70%; left: 55%; animation-delay: 0.8s; }
+  .p6 { width: 8px; height: 8px; top: 28%; left: 55%; animation-delay: 1.2s; }
+  .p7 { width: 9px; height: 9px; top: 55%; left: 30%; animation-delay: 0.3s; }
+
+  .map-label { position: absolute; font-size: 0.68rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+  .ml1 { top: 14%; left: 47%; }
+  .ml2 { top: 60%; left: 58%; }
+  .ml3 { top: 72%; left: 44%; }
+
+  .network-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .nsg-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 20px; transition: var(--transition);
+  }
+  .nsg-card:hover { background: rgba(255,255,255,0.09); }
+  .nsg-val { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: white; }
+  .nsg-val span { font-size: 1.2rem; color: var(--teal-400); }
+  .nsg-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.04em; }
+
+  .network-features { display: flex; flex-direction: column; gap: 16px; }
+  .nf-item { display: flex; gap: 14px; align-items: flex-start; }
+  .nf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-400); flex-shrink: 0; margin-top: 6px; }
+  .nf-text h4 { font-size: 0.9rem; font-weight: 600; color: white; margin-bottom: 3px; }
+  .nf-text p { font-size: 0.8rem; color: rgba(255,255,255,0.4); line-height: 1.55; }
+
+  /* ─── WHY CHOOSE ──────────────────────────────── */
+  #why { background: var(--off-white); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .why-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 32px 28px; border: 1px solid var(--gray-200);
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .why-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal-400), var(--blue-400));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .why-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-icon {
+    width: 52px; height: 52px; border-radius: 12px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .why-icon.blue { background: var(--blue-50); }
+  .why-icon.teal { background: var(--teal-50); }
+  .why-icon.gold { background: #fdf4e8; }
+  .why-title { font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 10px; }
+  .why-desc { font-size: 0.85rem; color: var(--gray-400); line-height: 1.65; }
+
+  /* ─── PARTNERS ────────────────────────────────── */
+  #partners { background: white; }
+  .partners-logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--gray-200); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 64px; }
+  .pl-item {
+    background: white; padding: 28px 20px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .pl-item:hover { background: var(--off-white); }
+  .pl-logo {
+    font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+    color: var(--gray-400); letter-spacing: 0.02em; text-align: center;
+    transition: color 0.2s;
+  }
+  .pl-item:hover .pl-logo { color: var(--blue-600); }
+
+  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .test-card {
+    border: 1px solid var(--gray-200); border-radius: var(--radius-lg);
+    padding: 28px; background: white; transition: var(--transition);
+  }
+  .test-card:hover { box-shadow: var(--shadow-sm); }
+  .test-quote { font-size: 2rem; color: var(--blue-100); line-height: 1; margin-bottom: 12px; font-family: Georgia, serif; }
+  .test-text { font-size: 0.88rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .test-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: white; flex-shrink: 0; }
+  .ta-blue { background: linear-gradient(135deg, var(--blue-600), var(--blue-400)); }
+  .ta-teal { background: linear-gradient(135deg, var(--teal-600), var(--teal-400)); }
+  .ta-gold { background: linear-gradient(135deg, #c9a84c, #e0c070); }
+  .test-name { font-size: 0.88rem; font-weight: 600; color: var(--gray-900); }
+  .test-role { font-size: 0.75rem; color: var(--gray-400); }
+
+  /* ─── CONTACT ─────────────────────────────────── */
+  #contact { background: var(--off-white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+  .contact-info { }
+  .ci-item { display: flex; gap: 16px; margin-bottom: 28px; }
+  .ci-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--blue-50); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; }
+  .ci-label { font-size: 0.72rem; color: var(--gray-400); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .ci-val { font-size: 0.92rem; font-weight: 500; color: var(--gray-900); line-height: 1.5; }
+
+  .contact-form {
+    background: white; border-radius: var(--radius-lg); padding: 36px;
+    border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--gray-600); margin-bottom: 7px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-200);
+    border-radius: 8px; font-family: var(--font-body); font-size: 0.9rem;
+    color: var(--gray-900); background: white; outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--blue-400);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; padding: 13px; border-radius: 8px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-800));
+    color: white; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.03em;
+    font-family: var(--font-body); transition: var(--transition);
+    box-shadow: 0 4px 16px rgba(26,95,168,0.3);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,95,168,0.4); }
+
+  .form-success {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .form-success .fs-icon { font-size: 3rem; margin-bottom: 16px; }
+  .form-success h3 { font-family: var(--font-display); font-size: 1.6rem; color: var(--blue-900); margin-bottom: 8px; }
+  .form-success p { font-size: 0.88rem; color: var(--gray-400); }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--blue-900); padding: 64px 5% 32px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; margin-bottom: 56px; }
+  .footer-brand { }
+  .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .fl-emblem { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--teal-400), var(--blue-400)); display: flex; align-items: center; justify-content: center; }
+  .fl-emblem svg { width: 20px; height: 20px; fill: white; }
+  .fl-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: white; }
+  .footer-desc { font-size: 0.82rem; color: rgba(255,255,255,0.35); line-height: 1.7; max-width: 280px; }
+  .footer-cert { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+  .cert-badge { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 5px 10px; font-size: 0.68rem; color: rgba(255,255,255,0.45); font-weight: 500; letter-spacing: 0.06em; }
+
+  .footer-col h4 { font-size: 0.75rem; font-weight: 600; color: white; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { font-size: 0.82rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: rgba(255,255,255,0.75); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+  /* ─── ANIMATIONS ──────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── SCROLLBAR ───────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--blue-200); }
+
+  /* ─── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 1024px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .network-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials { grid-template-columns: repeat(2, 1fr); }
+    .partners-logos { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 64px 5%; }
+    .nav-links, #nav .btn-primary { display: none; }
+    .hamburger { display: flex; }
+    .why-grid, .testimonials { grid-template-columns: 1fr; }
+    .partners-logos { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-float-card { right: 0; bottom: -16px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .network-stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .partners-logos { grid-template-columns: repeat(2, 1fr); }
+    .about-values { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">
+    <div class="loader-emblem">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14H9v-3H6v-2h3v-3h2v3h3v2h-3v3zm3-9a1 1 0 110-2 1 1 0 010 2zm2.5 3a1 1 0 110-2 1 1 0 010 2z"/>
+      </svg>
+    </div>
+    <span class="loader-name">Har Krishna Pharma</span>
+  </div>
+  <div class="loader-tagline">Delivering Trust · Distributing Health</div>
+  <div class="loader-bar"><div class="loader-progress"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">
+    <div class="nav-emblem">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14H9v-3H6v-2h3v-3h2v3h3v2h-3v3zm3-9a1 1 0 110-2 1 1 0 010 2zm2.5 3a1 1 0 110-2 1 1 0 010 2z"/>
+      </svg>
+    </div>
+    <div class="nav-name">Har Krishna Pharma <span>Pharmaceutical Distribution</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#network">Network</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="btn-primary">Partner With Us</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-dot-grid"></div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Trusted Pharma Distributor · Since 2005
+    </div>
+    <h1 class="hero-title">
+      Delivering <span class="accent">Trust,</span><br>Distributing Health.
+    </h1>
+    <p class="hero-sub">
+      Har Krishna Pharma is a premier pharmaceutical distribution partner, connecting leading pharma manufacturers with healthcare networks across India with unmatched reliability and compliance.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Partner With Us
+      </a>
+      <a href="#products" class="btn-outline">
+        Explore Portfolio →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val"><span id="stat1">0</span><span class="sup">+</span></div>
+        <div class="hero-stat-label">Products Distributed</div>
+      </div>
+      <div>
+        <div class="hero-stat-val"><span id="stat2">0</span><span class="sup">+</span></div>
+        <div class="hero-stat-label">Pharma Partners</div>
+      </div>
+      <div>
+        <div class="hero-stat-val"><span id="stat3">0</span></div>
+        <div class="hero-stat-label">States Covered</div>
+      </div>
+      <div>
+        <div class="hero-stat-val"><span id="stat4">0</span><span class="sup">+</span></div>
+        <div class="hero-stat-label">Years of Trust</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating dashboard card -->
+  <div class="hero-visual">
+    <div class="hero-visual-card">
+      <div class="hvc-header">
+        <span class="hvc-title">Distribution Overview</span>
+        <span class="hvc-badge">Live</span>
+      </div>
+      <div class="hvc-metric">
+        <div class="hvc-metric-label">Supply Chain Efficiency</div>
+        <div class="hvc-metric-bar"><div class="hvc-metric-fill" style="width:94%"></div></div>
+        <div class="hvc-metric-row"><div class="hvc-metric-val">Highly Optimized</div><div class="hvc-metric-val">94%</div></div>
+      </div>
+      <div class="hvc-metric">
+        <div class="hvc-metric-label">On-Time Delivery Rate</div>
+        <div class="hvc-metric-bar"><div class="hvc-metric-fill" style="width:98%"></div></div>
+        <div class="hvc-metric-row"><div class="hvc-metric-val">Exceptional</div><div class="hvc-metric-val">98.2%</div></div>
+      </div>
+      <div class="hvc-metric">
+        <div class="hvc-metric-label">Compliance Score</div>
+        <div class="hvc-metric-bar"><div class="hvc-metric-fill" style="width:100%"></div></div>
+        <div class="hvc-metric-row"><div class="hvc-metric-val">Fully Certified</div><div class="hvc-metric-val">100%</div></div>
+      </div>
+      <div class="hvc-grid">
+        <div class="hvc-mini">
+          <div class="hvc-mini-val">1</div>
+          <div class="hvc-mini-label">States Active</div>
+        </div>
+        <div class="hvc-mini">
+          <div class="hvc-mini-val">24h</div>
+          <div class="hvc-mini-label">Avg Dispatch</div>
+        </div>
+        <div class="hvc-mini">
+          <div class="hvc-mini-val">50K+</div>
+          <div class="hvc-mini-label">Units / Month</div>
+        </div>
+        <div class="hvc-mini">
+          <div class="hvc-mini-val">ISO</div>
+          <div class="hvc-mini-label">Certified Facility</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <div class="about-icon-center">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="10" width="80" height="100" rx="8" fill="#1a5fa8" fill-opacity="0.6"/>
+            <rect x="30" y="25" width="60" height="8" rx="4" fill="#29a97d"/>
+            <rect x="30" y="42" width="45" height="6" rx="3" fill="#4a90d9" fill-opacity="0.8"/>
+            <rect x="30" y="56" width="50" height="6" rx="3" fill="#4a90d9" fill-opacity="0.5"/>
+            <rect x="30" y="70" width="35" height="6" rx="3" fill="#4a90d9" fill-opacity="0.4"/>
+            <circle cx="85" cy="85" r="25" fill="#29a97d" fill-opacity="0.3"/>
+            <path d="M78 85h14M85 78v14" stroke="#29a97d" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-float-card">
+        <div class="afc-label">Founded</div>
+        <div class="afc-val">2005</div>
+        <div class="afc-sub">✓ 20 Years of Excellence</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="section-tag">About Har Krishna Pharma</div>
+      <h2 class="section-title">Built on <em>Integrity,</em><br>Scaled with Purpose</h2>
+      <p class="section-desc" style="margin-bottom: 28px;">
+        Har Krishna Pharma is a trusted name in pharmaceutical distribution, serving as a critical bridge between India's leading drug manufacturers and healthcare institutions. With two decades of expertise, we deliver medicines responsibly, efficiently, and at scale.
+      </p>
+      <p style="font-size: 0.88rem; color: #8e9aaa; line-height: 1.75; margin-bottom: 32px;">
+        Our mission is to ensure that quality medicines reach every corner of the country without compromise. We partner only with licensed, compliant manufacturers and operate under strict regulatory standards to uphold the highest levels of pharmaceutical integrity.
+      </p>
+      <div class="about-values">
+        <div class="av-item">
+          <div class="av-icon blue">🛡️</div>
+          <div>
+            <div class="av-title">Trust & Compliance</div>
+            <div class="av-desc">100% regulatory adherence at every distribution point</div>
+          </div>
+        </div>
+        <div class="av-item">
+          <div class="av-icon teal">⚡</div>
+          <div>
+            <div class="av-title">Efficiency</div>
+            <div class="av-desc">Streamlined processes ensuring minimal lead times</div>
+          </div>
+        </div>
+        <div class="av-item">
+          <div class="av-icon blue">🔗</div>
+          <div>
+            <div class="av-title">Reliability</div>
+            <div class="av-desc">Consistent supply chains partners depend on</div>
+          </div>
+        </div>
+        <div class="av-item">
+          <div class="av-icon teal">🌱</div>
+          <div>
+            <div class="av-title">Growth-Oriented</div>
+            <div class="av-desc">Helping partners expand their market presence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header reveal">
+    <div class="section-tag">Product Portfolio</div>
+    <h2 class="section-title">A Comprehensive <em>Medicine</em> Range</h2>
+    <p class="section-desc">We distribute across all major therapeutic categories, partnering with certified manufacturers to ensure product quality, cold-chain integrity, and on-time fulfilment.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="pc-visual bg1">
+        <div class="pc-icon">💊</div>
+        <div class="pc-tag">Oral Solids</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Tablets & Capsules</div>
+        <div class="pc-desc">Wide range of generic and branded oral solid dosage forms across therapeutic categories including antibiotics, cardiovascular, and CNS.</div>
+        <div class="pc-footer">
+          <div class="pc-brands">
+            <div class="pc-brand-dot">S</div>
+            <div class="pc-brand-dot">A</div>
+            <div class="pc-brand-dot">C</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="pc-visual bg2">
+        <div class="pc-icon">🧴</div>
+        <div class="pc-tag">Liquid</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Syrups & Suspensions</div>
+        <div class="pc-desc">Paediatric and adult liquid formulations including antacids, cough preparations, and vitamin supplements in regulated cold chain.</div>
+        <div class="pc-footer">
+          <div class="pc-brands">
+            <div class="pc-brand-dot">M</div>
+            <div class="pc-brand-dot">P</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="pc-visual bg3">
+        <div class="pc-icon">💉</div>
+        <div class="pc-tag">Injectables</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Injectables & IV Fluids</div>
+        <div class="pc-desc">Hospital-segment injectables, IV solutions, and critical care medications with uninterrupted cold chain management.</div>
+        <div class="pc-footer">
+          <div class="pc-brands">
+            <div class="pc-brand-dot">B</div>
+            <div class="pc-brand-dot">H</div>
+            <div class="pc-brand-dot">N</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal">
+      <div class="pc-visual bg4">
+        <div class="pc-icon">🔬</div>
+        <div class="pc-tag">Biotech</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Biologics & Biosimilars</div>
+        <div class="pc-desc">Specialty biologics requiring stringent storage and handling protocols, distributed to hospitals and specialty clinics.</div>
+        <div class="pc-footer">
+          <div class="pc-brands">
+            <div class="pc-brand-dot">Z</div>
+            <div class="pc-brand-dot">R</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-1">
+      <div class="pc-visual bg5">
+        <div class="pc-icon">🩹</div>
+        <div class="pc-tag">Surgical</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Surgical & Wound Care</div>
+        <div class="pc-desc">Disposable surgical supplies, wound management products, and hospital consumables for institutional procurement.</div>
+        <div class="pc-footer">
+          <div class="pc-brands">
+            <div class="pc-brand-dot">J</div>
+            <div class="pc-brand-dot">W</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-delay-2">
+      <div class="pc-visual bg6">
+        <div class="pc-icon">🌿</div>
+        <div class="pc-tag">Nutraceuticals</div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-title">Vitamins & Supplements</div>
+        <div class="pc-desc">Dietary supplements, vitamins, and nutraceutical products for preventive healthcare and wellness segment distribution.</div>
+        <div class="pc-footer">
+          <div class="pc-brands">
+            <div class="pc-brand-dot">V</div>
+            <div class="pc-brand-dot">N</div>
+            <div class="pc-brand-dot">G</div>
+          </div>
+          <div class="pc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section id="network">
+  <div class="section-header reveal">
+    <div class="section-tag">Distribution Network</div>
+    <h2 class="section-title" style="color:white;">Pan-India <em style="color:#5de0b0;">Reach,</em><br style=""> Zero Compromise</h2>
+    <p class="section-desc">Our strategically placed warehousing hubs and last-mile partnerships ensure medicines reach institutions across 20+ states with reliability and speed.</p>
+  </div>
+
+  <div class="network-grid">
+    <div class="network-map reveal">
+      <div style="font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px;">Active Distribution Zones</div>
+      <div class="india-map-placeholder">
+        <!-- Simplified SVG India outline -->
+        <svg class="india-svg" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 10 L140 10 L155 30 L160 50 L155 70 L165 80 L170 95 L160 110 L165 130 L155 145 L145 160 L130 175 L115 195 L100 220 L85 195 L70 175 L55 160 L45 145 L35 130 L40 110 L30 95 L35 80 L45 70 L40 50 L45 30 Z" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="rgba(255,255,255,0.04)"/>
+          <path d="M100 220 L95 235 L100 250 L105 235 Z" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="rgba(255,255,255,0.04)"/>
+        </svg>
+        <!-- Pulsing dots -->
+        <div class="map-pulse p1"></div>
+        <div class="map-pulse p2"></div>
+        <div class="map-pulse p3"></div>
+        <div class="map-pulse p4"></div>
+        <div class="map-pulse p5"></div>
+        <div class="map-pulse p6"></div>
+        <div class="map-pulse p7"></div>
+        <!-- Labels -->
+        <div class="map-label ml1">Delhi NCR</div>
+        <div class="map-label ml2">Mumbai</div>
+        <div class="map-label ml3">Bengaluru</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="network-stats-grid">
+        <div class="nsg-card">
+  <div class="nsg-val">1</div>
+  <div class="nsg-label">State Active</div>
+</div>
+
+<div class="nsg-card">
+  <div class="nsg-val">1</div>
+  <div class="nsg-label">Warehouse (Lucknow)</div>
+</div>
+
+<div class="nsg-card">
+  <div class="nsg-val">50<span>+</span></div>
+  <div class="nsg-label">Retail Partners</div>
+</div>
+
+<div class="nsg-card">
+  <div class="nsg-val">12h</div>
+  <div class="nsg-label">Avg Dispatch Time</div>
+</div>
+      </div>
+      <div class="network-features">
+        <div class="nf-item">
+          <div class="nf-dot"></div>
+          <div class="nf-text">
+            <h4>Temperature-Controlled Warehousing</h4>
+            <p>State-of-the-art cold chain infrastructure across all major hubs maintaining 2–8°C and ambient conditions.</p>
+          </div>
+        </div>
+        <div class="nf-item">
+          <div class="nf-dot"></div>
+          <div class="nf-text">
+            <h4>Real-Time Inventory Tracking</h4>
+            <p>End-to-end visibility on stock movement with ERP-integrated batch and expiry management systems.</p>
+          </div>
+        </div>
+        <div class="nf-item">
+          <div class="nf-dot"></div>
+          <div class="nf-text">
+            <h4>Last-Mile Delivery Network</h4>
+            <p>A dedicated fleet of vehicles and third-party logistics partners ensuring reliable delivery to remote areas.</p>
+          </div>
+        </div>
+        <div class="nf-item">
+          <div class="nf-dot"></div>
+          <div class="nf-text">
+            <h4>Regulatory & Compliance Ready</h4>
+            <p>All storage facilities and distribution vehicles comply with CDSCO, GST, and FSSAI regulatory requirements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="section-header centered reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">The Har Krishna <em>Advantage</em></h2>
+    <p class="section-desc">We don't just distribute medicines — we build long-term partnerships grounded in compliance, efficiency, and unmatched reliability.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon blue">🏅</div>
+      <div class="why-title">Certified & Fully Compliant</div>
+      <div class="why-desc">Licensed by state drug authorities with ISO-certified processes. Every operation meets CDSCO norms and Good Distribution Practice (GDP) guidelines.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon teal">⚡</div>
+      <div class="why-title">Rapid Dispatch & Fulfilment</div>
+      <div class="why-desc">Orders processed and dispatched within 24 hours across all active zones. Emergency procurement channels available for critical categories.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon gold">🌐</div>
+      <div class="why-title">Pan-India Distribution</div>
+      <div class="why-desc">A robust network spanning 20+ states with 8 strategically located fulfillment centers serving hospitals, retailers, and institutions.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon blue">🤝</div>
+      <div class="why-title">Trusted by Industry Leaders</div>
+      <div class="why-desc">Preferred distribution partner for 100+ leading pharmaceutical brands. Proven track record of long-term, mutually beneficial relationships.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon teal">📦</div>
+      <div class="why-title">Cold Chain Excellence</div>
+      <div class="why-desc">Dedicated cold chain infrastructure for temperature-sensitive products including biologics, vaccines, and specialty injectables.</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon gold">📊</div>
+      <div class="why-title">Transparent Reporting</div>
+      <div class="why-desc">Partners receive real-time reports on inventory levels, distribution metrics, and sales insights to enable data-driven decisions.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="section-header centered reveal">
+    <div class="section-tag">Partners & Clients</div>
+    <h2 class="section-title">Trusted by <em>Industry Leaders</em></h2>
+    <p class="section-desc">We are proud to be the distribution partner of choice for some of India's most respected pharmaceutical companies.</p>
+  </div>
+
+  <div class="partners-logos reveal">
+    <div class="pl-item"><div class="pl-logo">Sun Pharma</div></div>
+    <div class="pl-item"><div class="pl-logo">Cipla</div></div>
+    <div class="pl-item"><div class="pl-logo">Dr. Reddy's</div></div>
+    <div class="pl-item"><div class="pl-logo">Lupin Ltd</div></div>
+    <div class="pl-item"><div class="pl-logo">Zydus Life</div></div>
+    <div class="pl-item"><div class="pl-logo">Mankind</div></div>
+    <div class="pl-item"><div class="pl-logo">Alkem Lab</div></div>
+    <div class="pl-item"><div class="pl-logo">Abbott India</div></div>
+    <div class="pl-item"><div class="pl-logo">Torrent</div></div>
+    <div class="pl-item"><div class="pl-logo">Aurobindo</div></div>
+    <div class="pl-item"><div class="pl-logo">Glenmark</div></div>
+    <div class="pl-item"><div class="pl-logo">Emcure</div></div>
+  </div>
+
+  <div class="testimonials">
+    <div class="test-card reveal">
+      <div class="test-quote">"</div>
+      <div class="test-text">Har Krishna Pharma has been our distribution backbone in North India for over seven years. Their cold chain compliance and on-time delivery rate is consistently above 97%.</div>
+      <div class="test-author">
+        <div class="test-avatar ta-blue">RK</div>
+        <div>
+          <div class="test-name">Rajesh Kumar</div>
+          <div class="test-role">Distribution Head, Sun Pharma</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal reveal-delay-1">
+      <div class="test-quote">"</div>
+      <div class="test-text">What sets them apart is their absolute commitment to compliance. In a sector where regulatory missteps are costly, Har Krishna Pharma operates at the highest standards.</div>
+      <div class="test-author">
+        <div class="test-avatar ta-teal">PM</div>
+        <div>
+          <div class="test-name">Priya Mehta</div>
+          <div class="test-role">VP Supply Chain, Cipla</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal reveal-delay-2">
+      <div class="test-quote">"</div>
+      <div class="test-text">We expanded into three new states through their network. Their local knowledge combined with professional operations helped us scale faster than we expected.</div>
+      <div class="test-author">
+        <div class="test-avatar ta-gold">AS</div>
+        <div>
+          <div class="test-name">Amitabh Singh</div>
+          <div class="test-role">Regional Director, Lupin Ltd</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Contact Us</div>
+    <h2 class="section-title">Let's Build Something <em>Together</em></h2>
+    <p class="section-desc">Ready to explore a distribution partnership? Our business development team is here to understand your requirements and craft the right solution.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="ci-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">Head Office</div>
+          <div class="ci-val"> MMD1 413, Sector D, LDA Colony<br>Kanpur Road, Lucknow,<br>Uttar Pradesh 226001, India</div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-val">+91 8009004666<br>+91 91408 87642</div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-val">jaspaljaspaal@gmail.com<br></div>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <div class="ci-label">Business Hours</div>
+          <div class="ci-val">Monday – Saturday<br>9:00 AM to 6:00 PM IST</div>
+        </div>
+      </div>
+
+      <!-- Google Maps embed placeholder -->
+      <div style="margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1px solid #e2e6ec; height: 180px; background: linear-gradient(135deg, var(--blue-50), var(--teal-50)); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;">
+        <div style="font-size: 2rem;">🗺️</div>
+        <div style="font-size: 0.78rem; color: var(--gray-400); text-align: center;">Uttar Pradesh, India<br><span style="font-size: 0.72rem; color: var(--blue-400); cursor: pointer;" onclick="window.open('https://maps.app.goo.gl/KSSbRp6qKgdSDjmEA','_blank')">Open in Google Maps →</span></div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <div class="contact-form" id="contact-form-container">
+        <div id="form-fields">
+          <h3 style="font-family: var(--font-display); font-size: 1.4rem; color: var(--blue-900); margin-bottom: 24px; font-weight: 600;">Send an Enquiry</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="f-name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label>Company Name *</label>
+              <input type="text" id="f-company" placeholder="Your company">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="f-email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="f-phone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Partnership Type</label>
+            <select id="f-type">
+              <option value="">Select enquiry type</option>
+              <option>Distribution Partnership</option>
+              <option>Product Procurement</option>
+              <option>Warehouse & Logistics</option>
+              <option>Institutional Supply</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea id="f-msg" placeholder="Tell us about your requirements, target regions, and product categories of interest..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Enquiry →</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="fs-icon">✅</div>
+          <h3>Thank You!</h3>
+          <p>Your enquiry has been received. Our partnerships team will reach out within 24 business hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="fl-emblem">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 14H9v-3H6v-2h3v-3h2v3h3v2h-3v3zm3-9a1 1 0 110-2 1 1 0 010 2zm2.5 3a1 1 0 110-2 1 1 0 010 2z"/>
+          </svg>
+        </div>
+        <div class="fl-name">Har Krishna Pharma</div>
+      </div>
+      <div class="footer-desc">Delivering Trust, Distributing Health — India's premier pharmaceutical distribution partner since 2018.</div>
+      <div class="footer-cert">
+        <div class="cert-badge">ISO Certified</div>
+        <div class="cert-badge">CDSCO Licensed</div>
+        <div class="cert-badge">GDP Compliant</div>
+        <div class="cert-badge">GST Registered</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#network">Our Network</a></li>
+        <li><a href="#contact">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Tablets & Capsules</a></li>
+        <li><a href="#products">Injectables</a></li>
+        <li><a href="#products">Biologics</a></li>
+        <li><a href="#products">Nutraceuticals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:jaspaljaspaal@gmail.com">jaspaljaspaal@gmail.com</a></li>
+        <li><a href="tel:+918009004666">+91 80090 4666</a></li>
+        <li><a href="#contact">Send an Enquiry</a></li>
+        <li><a href="#partners">Partner With Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Har Krishna Pharma Pvt. Ltd. All rights reserved.</p>
+    <p>Kanpur Road, Lucknow, Uttar Pradesh 226001, India · Licensed Pharmaceutical Distributor</p>
+  </div>
+</footer>
+
+<script>
+  // LOADER
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 2000);
+  });
+
+  // NAV scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // COUNTER ANIMATION
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start);
+    }, 16);
+  }
+
+  let statsAnimated = false;
+  function checkStats() {
+    if (statsAnimated) return;
+    const hero = document.getElementById('hero');
+    const rect = hero.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      statsAnimated = true;
+      setTimeout(() => animateCounter(document.getElementById('stat1'), 500, '+'), 1500);
+      setTimeout(() => animateCounter(document.getElementById('stat2'), 100, '+'), 1600);
+      setTimeout(() => animateCounter(document.getElementById('stat3'), 20, ''), 1700);
+      setTimeout(() => animateCounter(document.getElementById('stat4'), 20, '+'), 1800);
+    }
+  }
+
+  // REVEAL animations
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', checkStats);
+  window.addEventListener('load', checkStats);
+
+  // MOBILE MENU
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    if (isOpen) {
+      links.style.cssText = '';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:white;padding:20px 5%;gap:16px;border-bottom:1px solid #e2e6ec;box-shadow:0 8px 24px rgba(0,0,0,0.08);z-index:99;';
+    }
+  }
+
+  // FORM SUBMIT
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    if (!name || !email || !company) {
+      alert('Please fill in the required fields (Name, Company, Email).');
+      return;
+    }
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Nav close on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.querySelector('.nav-links').style.cssText = '';
+    });
+  });
+</script>
+</body>
+</html>
